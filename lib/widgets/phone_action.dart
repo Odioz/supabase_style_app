@@ -59,28 +59,23 @@ class PhoneAction extends StatelessWidget {
     }
 
     // Десктоп/веб: номер текстом + копирование
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          formatPhone(tel!),
-          style: GoogleFonts.inter(
-            fontSize: 15,
-            fontWeight: FontWeight.w500,
-            color: SupabaseColors.textPrimary,
+    return InkWell(
+      onTap: () => _copy(context),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            formatPhone(tel!),
+            style: GoogleFonts.inter(
+              fontSize: 14,
+              color: SupabaseColors.emerald,
+              decoration: TextDecoration.underline,
+            ),
           ),
-        ),
-        const SizedBox(width: 4),
-        IconButton(
-          onPressed: () => _copy(context),
-          icon: const Icon(Icons.copy_outlined, size: 18),
-          color: SupabaseColors.emerald,
-          tooltip: 'Скопировать номер',
-          visualDensity: VisualDensity.compact,
-          constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-          padding: EdgeInsets.zero,
-        ),
-      ],
+          const SizedBox(width: 4),
+          const Icon(Icons.copy, size: 16, color: SupabaseColors.emerald),
+        ],
+      ),
     );
   }
 }

@@ -140,7 +140,7 @@ Widget _buildKaraulList(_UnitData data) {
   }
 
   final labels = {
-    0: 'ПЧ-1 (все)',
+    0: 'ПЧ-1',
     1: '1 караул',
     2: '2 караул',
     3: '3 караул',
@@ -180,8 +180,7 @@ class _KaraulSection extends StatelessWidget {
     required this.employees,
     required this.doljMap,
     required this.statusMap,
-    this.initiallyExpanded = false,
-  });
+  }) : initiallyExpanded = false;
 
   @override
   Widget build(BuildContext context) {
